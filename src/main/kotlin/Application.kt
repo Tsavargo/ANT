@@ -12,8 +12,12 @@ import com.example.services.Planner
 import com.example.util.TimeConverter
 import java.io.FileNotFoundException
 import kotlin.system.exitProcess
+import io.ktor.server.netty.EngineMain
 
-fun main() {
+fun main(args: Array<String>) {
+    EngineMain.main(args)
+
+    /*
     val pipeline = Pipeline()
         .step(LoadStops("data/simplified/stops.txt"))
         .step(LoadRoutes("data/routes.txt"))
@@ -44,4 +48,5 @@ fun main() {
     legs?.forEach { leg ->
         println("From: ${leg.fromStop.stopName} -> To: ${leg.toStop.stopName} with ${leg.trip.route.name}")
     } ?: println("${toStop.stopName} is not reachable from ${fromStop.stopName} at ${TimeConverter.timeToText(time)}")
+    */
 }
