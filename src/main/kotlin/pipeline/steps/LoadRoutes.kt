@@ -15,7 +15,8 @@ class LoadRoutes(private val path: String) : Step {
                 routeId = record.getValue("route_id"),
                 name = record.getValue("route_short_name"),
                 type = RouteType.fromCode(record.getValue("route_type").toInt()),
-                color = Color.fromHex(record.getValue("route_color"))
+                color = Color.fromHex(record.getValue("route_color")),
+                textColor = Color.fromHex(record.getValue("route_text_color"))
             )
         }
         val routes = Parser().read(path, mapper)

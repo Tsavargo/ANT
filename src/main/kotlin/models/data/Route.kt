@@ -4,5 +4,6 @@ data class Route(
     val routeId: String,
     val name: String,
     val type: RouteType,
-    val color: Color
+    val color: Color,
+    val textColor: Color
 )
