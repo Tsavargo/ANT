@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ANT Journey</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <a href="/landing/" class="back"><- New search</a>
+        <h1 id="title">Searching...</h1>
+        <p id="error" hidden></p>
+        <ol id="legs"></ol>
+    </main>
+
+    <template id="leg">
+        <li>
+            <span class="route"></span>
+            <span class="times"></span>
+            <span class="stops"></span>
+        </li>
+    </template>
+
+    <script>
+        const title = document.getElementById("title");
+        const error = document.getElementById("error");
+        const list = document.getElementById("legs");
+        const template = document.getElementById("leg");
+
+        fetch("/api/journey" + location.search)
+            .then(async response => {
+                const body = await response.json();
+                if (!response.ok) throw new Error(body.error ?? response.statusText);
+                return body;
+            })
+            .then(journey => {
+                title.textContent = `${journey.from} -> ${journey.to}`;
+                for (const leg of journey.legs) {
+                    const item = template.content.cloneNode(true);
+                    const route = item.querySelector(".route");
+                    route.textContent = leg.route;
+                    route.style.background = leg.color;
+                    route.style.color = leg.textColor;
+                    item.querySelector(".times").textContent = `${leg.departure} - ${leg.arrival}`;
+                    item.querySelector(".stops").textContent = `${leg.from} -> ${leg.to}`;
+                    list.append(item);
+                }
+            })
+            .catch(exception => {
+                title.textContent = "No journey found";
+                error.textContent = exception.message;
+                error.hidden = false;
+            });
+    </script>
+</body>
+</html>

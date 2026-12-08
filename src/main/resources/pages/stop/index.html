@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ANT Stop</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <a href="/landing/"><- New search</a>
+        <h1 id="title">Searching...</h1>
+        <p id="error" hidden></p>
+    </main>
+
+    <script type="module">
+        const title = document.getElementById("title");
+        const error = document.getElementById("error");
+
+        const response = await fetch("/api/stop" + location.search);
+        const result = await response.json().catch(() => ({ error: response.statusText }));
+
+        const map = stop => `https://www.openstreetmap.org/?mlat=${stop.latitude}&mlon=${stop.longitude}#map=18/${stop.latitude}/${stop.longitude}`;
+        const chip = line => `<span style="background: ${line.color}; color: ${line.textColor}">${line.name}</span>`;
+        const groups = stop => stop.groups.length === 0
+            ? "<p>No lines stop here</p>"
+            : `<dl>${stop.groups.map(group => `<dt>${group.type}</dt><dd>${group.lines.map(chip).join("")}</dd>`).join("")}</dl>`;
+
+        if (response.ok) {
+            title.textContent = result.name;
+            document.querySelector("main").insertAdjacentHTML("beforeend", result.stops.map(stop => `
+                <section>
+                    <a href="${map(stop)}" target="_blank">Show on map ↗</a>
+                    ${groups(stop)}
+                </section>`).join(""));
+        } else {
+            title.textContent = "Stop not found";
+            error.textContent = result.error;
+            error.hidden = false;
+        }
+    </script>
+</body>
+</html>
