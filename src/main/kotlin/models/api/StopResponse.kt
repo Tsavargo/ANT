@@ -50,8 +50,13 @@ fun Route.toResponse() = LineResponse(
 )
 
 private val typeOrder = listOf(
-    RouteType.METRO, RouteType.HEV, RouteType.RAIL, RouteType.TRAM,
-    RouteType.TROLLEY, RouteType.BUS, RouteType.FERRY
+    RouteType.METRO,
+    RouteType.HEV,
+    RouteType.RAIL,
+    RouteType.TRAM,
+    RouteType.TROLLEY,
+    RouteType.BUS,
+    RouteType.FERRY
 )
 
 private val RouteType.label: String

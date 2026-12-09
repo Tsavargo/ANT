@@ -10,17 +10,7 @@ enum class RouteType(val code: Int) {
     HEV(109);
 
     companion object {
-        fun fromCode(code: Int): RouteType {
-            return when (code) {
-                0 -> TRAM
-                1 -> METRO
-                2 -> RAIL
-                3 -> BUS
-                4 -> FERRY
-                11 -> TROLLEY
-                109 -> HEV
-                else -> throw IllegalArgumentException("Invalid route type: $code")
-            }
-        }
+        fun fromCode(code: Int): RouteType =
+            requireNotNull(entries.find { it.code == code }) { "Invalid route type: $code" }
     }
 }

@@ -10,13 +10,9 @@ value class Color(
         }
     }
 
-    fun toHex(): String {
-        return rgb.toHexString(HEX_FORMAT)
-    }
+    fun toHex(): String = rgb.toHexString(HEX_FORMAT)
 
-    override fun toString(): String {
-        return "#${toHex()}"
-    }
+    override fun toString(): String = "#${toHex()}"
 
     companion object {
         private val HEX_FORMAT = HexFormat {
