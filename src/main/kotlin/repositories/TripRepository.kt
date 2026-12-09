@@ -9,7 +9,7 @@ class TripRepository {
         trips[trip.tripId] = trip
     }
 
-    fun get(tripId: String): Trip = trips[tripId] ?: error("Unknown Trip: $tripId")
+    operator fun get(tripId: String): Trip = trips[tripId] ?: error("Unknown Trip: $tripId")
 
     fun all(): Collection<Trip> = trips.values
 }

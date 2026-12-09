@@ -10,9 +10,9 @@ import com.example.pipeline.steps.LoadRoutes
 import com.example.pipeline.steps.LoadStopTimes
 import com.example.pipeline.steps.LoadStops
 import com.example.pipeline.steps.LoadTrips
-import com.example.services.ConnectionBuilder
-import com.example.services.Planner
 import com.example.services.StopLines
+import com.example.services.buildConnections
+import com.example.services.plan
 import com.example.util.TimeConverter
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.*
@@ -28,8 +28,7 @@ fun Application.configureRouting() {
         .step(LoadTrips("data/trips.txt"))
         .step(LoadStopTimes("data/stop_times.txt"))
         .run()
-    val network = Network(ConnectionBuilder.build(repositories))
-    val planner = Planner(network)
+    val network = Network(repositories.buildConnections())
     val stopLines = StopLines(repositories)
     log.info(
         "Loaded stops=${repositories.stops.all().size} routes=${repositories.routes.all().size} " +
@@ -37,7 +36,6 @@ fun Application.configureRouting() {
     )
 
     routing {
-        // pages/style.css at /style.css, pages/<page>/index.html at /<page>
         staticResources("/", "pages")
 
         get("/") {
@@ -64,7 +62,7 @@ fun Application.configureRouting() {
             val toStop = repositories.stops.findOrNull(toName)
                 ?: return@get call.respond(HttpStatusCode.NotFound, ErrorResponse("Unknown stop: $toName"))
 
-            val legs = planner.plan(sourceStop = fromStop, destinationStop = toStop, startTime = startTime)
+            val legs = network.plan(sourceStop = fromStop, destinationStop = toStop, startTime = startTime)
                 ?: return@get call.respond(
                     HttpStatusCode.NotFound,
                     ErrorResponse("${toStop.stopName} is not reachable from ${fromStop.stopName} after ${TimeConverter.timeToClock(startTime)}")

@@ -9,7 +9,7 @@ class RouteRepository {
         routes[route.routeId] = route
     }
 
-    fun get(routeId: String): Route = routes[routeId] ?: error("Unknown Route: $routeId")
+    operator fun get(routeId: String): Route = routes[routeId] ?: error("Unknown Route: $routeId")
 
     fun all(): Collection<Route> = routes.values
 }

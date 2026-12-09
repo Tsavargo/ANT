@@ -6,16 +6,10 @@ import com.example.models.data.StopTime
 class StopTimeRepository {
     private val tripStopTimes = mutableMapOf<String, MutableList<StopTime>>()
 
-    fun add(stopTime: StopTime) {
-        if (stopTime.tripId !in tripStopTimes) {
-            tripStopTimes[stopTime.tripId] = mutableListOf()
-        }
-        tripStopTimes.getValue(stopTime.tripId).add(stopTime)
-    }
+    fun add(stopTime: StopTime) =
+        tripStopTimes.getOrPut(stopTime.tripId) { mutableListOf() }.add(stopTime)
 
     /** The stop times of one trip, in the order the vehicle visits them. */
-    fun forTrip(tripId: String): List<StopTime> {
-        val list = tripStopTimes[tripId] ?: return emptyList()
-        return list.sortedBy { it.sequence }
-    }
+    fun forTrip(tripId: String): List<StopTime> =
+        tripStopTimes[tripId]?.sortedBy { it.sequence }.orEmpty()
 }

@@ -9,9 +9,10 @@ class StopRepository {
         stops[stop.stopId] = stop
     }
 
-    fun get(stopId: String): Stop = stops[stopId] ?: error("Unknown Stop: $stopId")
+    operator fun get(stopId: String): Stop = stops[stopId] ?: error("Unknown Stop: $stopId")
 
-    fun find(stopName: String): Stop = stops.values.find { it.stopName == stopName } ?: error("Unknown Stop: $stopName")
+    fun findOrNull(stopName: String): Stop? =
+        stops.values.find { it.stopName.equals(stopName.trim(), ignoreCase = true) }
 
     fun all(): Collection<Stop> = stops.values
 }
