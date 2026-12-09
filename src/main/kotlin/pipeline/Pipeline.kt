@@ -5,10 +5,7 @@ import com.example.repositories.Repositories
 class Pipeline {
     private val steps = mutableListOf<Step>()
 
-    fun step(step: Step): Pipeline {
-        steps.add(step)
-        return this
-    }
+    fun step(step: Step) = apply { steps += step }
 
     fun run(): Repositories {
         val repositories = Repositories()

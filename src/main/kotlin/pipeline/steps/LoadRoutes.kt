@@ -4,13 +4,12 @@ import com.example.models.data.Color
 import com.example.models.data.Route
 import com.example.models.data.RouteType
 import com.example.parser.Parser
-import com.example.parser.RecordMapper
 import com.example.pipeline.Step
 import com.example.repositories.Repositories
 
 class LoadRoutes(private val path: String) : Step {
     override fun run(repositories: Repositories) {
-        val mapper = RecordMapper { record ->
+        Parser().read(path) { record ->
             Route(
                 routeId = record.getValue("route_id"),
                 name = record.getValue("route_short_name"),
@@ -18,10 +17,6 @@ class LoadRoutes(private val path: String) : Step {
                 color = Color.fromHex(record.getValue("route_color")),
                 textColor = Color.fromHex(record.getValue("route_text_color"))
             )
-        }
-        val routes = Parser().read(path, mapper)
-        for (route in routes) {
-            repositories.routes.add(route)
-        }
+        }.forEach(repositories.routes::add)
     }
 }
