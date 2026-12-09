@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.jsoizo:kotlin-csv-jvm:2.0.0")
+    implementation(libs.kotlin.csv)
 
     implementation(ktorLibs.server.config.yaml)
     implementation(ktorLibs.server.core)
