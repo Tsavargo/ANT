@@ -23,10 +23,10 @@ import java.time.LocalTime
 
 fun Application.configureRouting() {
     val repositories = Pipeline()
-        .step(LoadStops("data/simplified/stops.txt"))
+        .step(LoadStops("data/stops.txt"))
         .step(LoadRoutes("data/routes.txt"))
         .step(LoadTrips("data/trips.txt"))
-        .step(LoadStopTimes("data/simplified/stop_times.txt"))
+        .step(LoadStopTimes("data/stop_times.txt"))
         .run()
     val network = Network(ConnectionBuilder.build(repositories))
     val planner = Planner(network)
